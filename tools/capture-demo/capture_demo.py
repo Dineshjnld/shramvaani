@@ -173,8 +173,9 @@ def record(pg,film):
         film.click(master)
     else:
         for cb in view.locator('tbody input[type=checkbox]:checked').all(): film.click(cb)
-    match=table.locator('tbody tr').filter(has_text=money(100))
+    match=table.locator('tbody tr').filter(has=pg.get_by_role('button',name=ravi))
     expect(match).to_have_count(1)
+    expect(match.locator('td.num b')).to_have_text(money(100))
     film.click(match.get_by_role('checkbox'))
     expect(view.locator('tbody input[type=checkbox]:checked')).to_have_count(1)
     snap('rg-report')

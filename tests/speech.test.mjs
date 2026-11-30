@@ -28,7 +28,7 @@ test('a Telugu locative joined to a name still links work, later payments, and b
   assert.equal(shift.fields.employer, 'రవి');
   assert.equal(pay.fields.employer, shift.fields.employer);
   assert.equal(note('రవిదగ్గర నాకు ఎంత బాకీ ఉంది?', 'te').fields.employer, shift.fields.employer);
-  assert.equal(note('సురేష్‌ దగ్గర పని చేశాను'.replace('\u200c', ''), 'te').fields.employer, 'సురేష్');
+  assert.equal(note('సురేష్‌ దగ్గర పని చేశాను', 'te').fields.employer, 'సురేష్');
   assert.equal(note('అనితగారివద్ద పని చేశాను', 'te').fields.employer, 'అనిత');
 });
 

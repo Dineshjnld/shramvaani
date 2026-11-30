@@ -16,6 +16,7 @@ function normalText(input) {
     .replace(/[’‘]/gu, "'")
     .replace(/\u2212/gu, '-')
     .replace(/\u00a0/gu, ' ')
+    .replace(/[\u200c\u200d]/gu, '')
     // Telugu ASR often writes locatives together with the employer name.
     // Separate the case marker before using that name to reconcile payments.
     .replace(/([\u0c00-\u0c7f]+?)(?:గారి)?(దగ్గర|దెగ్గర|వద్ద|కోసం)(?![\p{L}\p{M}])/gu, '$1 $2')
@@ -273,7 +274,7 @@ const workWords = 'worked|working|shift|record work|log work|did work|pani|chesa
 const wageWords = 'wages?|salary|daily rate|day rate|earned|earnings|agreed(?: pay)?|promised|coolie|kooli|kuli|mazdoori|majduri|sambalam|vetana|కూలీ|కూలి|వేతనం|జీతం|మజూరీ|मज़दूरी|मजदूरी|दिहाड़ी|मजूरी|मजदुरी|वेतन|தினக்கூலி|கூலி|சம்பளம்|ಕೂಲಿ|ಸಂಬಳ|ವೇತನ';
 const paymentWords = 'received|got|paid|gave|given|payment received|collected|icharu|iccharu|ichchaaru|ichcharu|ichaaru|vachindi|andindi|mila|mile|mili|diya|diye|kidaithathu|kuduthanga|kottaru|sikkitu|ఇచ్చారు|ఇచ్చాడు|ఇచ్చింది|వచ్చాయి|అందింది|అందాయి|అందుకున్నాను|मिले|मिला|मिली|दिए|दिये|दिया|मिल गए|भुगतान किया|கிடைத்தது|பெற்றேன்|பெற்றது|கொடுத்தார்|கிடைச்சது|கொடுத்தார்கள்|ಸಿಕ್ಕಿತು|ಸಿಕ್ಕಿದೆ|ಸಿಕ್ಕಿದ್ದು|ಸಿಕ್ಕವು|ಕೊಟ್ಟರು|ಕೊಟ್ಟಿದ್ದಾರೆ|ಪಡೆದೆ';
 const owingWords = 'balance|pending|outstanding|unpaid|owe|owed|owes|due|yet to pay|still to pay|baaki|baki|bakaya|ravali|బాకీ|బాకి|బకాయి|రావాలి|बाकी|बकाया|देना है|நிலுவை|பாக்கி|மீதி|ಬಾಕಿ|ಬರಬೇಕಿದೆ';
-const overtime = 'overtime|over time|extra|ot|adhika|ఓవర్ టైమ్|ఓవర్‌టైమ్|ఓవర్ టైం|అదనంగా|अतिरिक्त|ओवरटाइम|ஓவர்டைம்|கூடுதல்|ಓವರ್ ಟೈಮ್|ಓವರ್‌ಟೈಮ್|ಹೆಚ್ಚುವರಿ';
+const overtime = 'overtime|over time|extra|ot|adhika|ఓవర్ టైమ్|ఓవర్టైమ్|ఓవర్ టైం|ఓవర్టైం|అదనంగా|अतिरिक्त|ओवरटाइम|ஓவர்டைம்|கூடுதல்|ಓವರ್ ಟೈಮ್|ಓವರ್ಟೈಮ್|ಹೆಚ್ಚುವರಿ';
 const overtimePayWords = '(?:' + overtime + ')\\s*(?:pay|wages?|amount|money|coolie|కూలీ|భత్యం|पैसे|भुगतान|கூலி|ಕೂಲಿ|ಭತ್ಯೆ)';
 const bridges = 'is|was|were|are|be|to|me|my|another|additional|an|extra|only|just|a total of|of|at|as|equals|about|hai|tha|hai ki|राशि|मुझे|के|का|की|है|था|నాకు|మొత్తం|ஆக|எனக்கு|ನನಗೆ|ಒಟ್ಟು';
 
