@@ -65,8 +65,8 @@ function overview() {
   const list=filtered(),s=stats(list),pct=s.earned?Math.min(100,Math.round(s.paid*100/s.earned)):0;
   return '<div class="overview-grid"><section class="voice-card"><img src="assets/worker.webp" width="720" height="720" alt=""/><div class="voice-copy">'+
     '<div class="kicker">'+icon('audio-lines')+esc(t('voiceNotebook'))+'</div><h2>'+esc(t('voiceHeadline'))+'</h2><p>'+esc(t('voiceIntro'))+'</p>'+
-    '<div class="action-row">'+btn('speak',t('speak'),'primary','mic')+
-    (config.regionalClips?.te?.includes('work')?'<button class="link-button" data-action="telugu">'+icon('play')+' తెలుగు demo</button>':'<button class="link-button" data-action="text">'+esc(t('useText'))+'</button>')+'</div></div></section>'+
+    '<div class="action-row">'+btn('speak',t('speak'),'primary','mic')+'<button class="link-button" data-action="text">'+esc(t('useText'))+'</button></div></div>'+
+    (config.regionalClips?.te?.includes('work')?'<button class="telugu-demo" data-action="telugu">'+icon('play')+' తెలుగు demo</button>':'')+'</section>'+
     '<section class="balance-card"><div class="balance-top"><span>'+esc(t('balance'))+'</span>'+icon('wallet')+'</div><strong class="balance-number">'+cash(s.balance)+'</strong>'+
     '<div><div class="progress-track" role="progressbar" aria-label="'+esc(t('progress'))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>'+
     '<div class="progress-caption"><strong>'+pct+'%</strong><span>'+esc(t('ofEarned'))+'</span></div></div></section></div>'+

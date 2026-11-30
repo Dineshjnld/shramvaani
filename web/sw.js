@@ -1,4 +1,4 @@
-const cacheName='shramvaani-shell-v1.1.0';
+const cacheName='shramvaani-shell-v1.1.1';
 const files=['./','index.html','manifest.webmanifest','style.css','app.mjs','ui.mjs','assistant.mjs','speech.mjs',
   'core.mjs','storage.mjs','microphone.mjs','mic-worklet.js','assets/worker.webp','assets/app-192.png','assets/app-512.png',
   'assets/dm-sans.ttf','assets/dm-serif.ttf','assets/lucide.css','assets/lucide.woff2'];

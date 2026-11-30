@@ -53,6 +53,7 @@ h2,h3,p{margin:0}h2{font-size:1.24rem;line-height:1.25;letter-spacing:-.035em}h3
 .voice-card{position:relative;background:#f5e8c9;isolation:isolate;min-height:218px;display:flex;align-items:center;border-color:#dfcfaa}
 .voice-card img{position:absolute;right:0;top:0;height:100%;width:44%;object-fit:cover;object-position:52% 36%;z-index:-2}
 .voice-card:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f7ebcd 49%,#f7ebcdee 56%,#f7ebcd00 72%);z-index:-1}
+.telugu-demo{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:#183e33;color:#fff4d8;border:1px solid #b19764;border-radius:20px;padding:7px 12px;min-height:37px;font-weight:650;font-size:.84rem}.telugu-demo:hover{background:#295344}
 .voice-copy{width:66%;padding:22px 0 22px clamp(16px,2vw,30px)}
 .kicker{font-size:.76rem;font-weight:750;letter-spacing:.055em;display:flex;align-items:center;gap:7px;text-transform:uppercase}
 .kicker i{font-size:1rem}.voice-copy .kicker{color:#694b2c}
