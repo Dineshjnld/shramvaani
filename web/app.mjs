@@ -5,7 +5,7 @@ import {$, html, icon, localeOf, words} from './ui.mjs';
 
 const nav = [['overview','layout-dashboard'],['records','notebook-text'],['reminders','bell-ring'],['reports','file-text']];
 let lang='en', period='all', page='overview', personal=null, events=[], sample=[], sampleDraft=null;
-let config={sync:false,interpretation:false,localSpeech:false}, syncing=false, backupStatus='', draftWrites=Promise.resolve();
+let config={sync:false,interpretation:false,localSpeech:false}, syncing=false, syncRequested=false, backupStatus='', draftWrites=Promise.resolve();
 let selected=new Set(), search='', statusFilter='', dialogState={}, toastTimer;
 const modal=$('#modal');
 try {lang=localStorage.getItem('sv-language')||'en';} catch {}
@@ -184,13 +184,15 @@ async function activate(state) {
   if(state)void sync();
 }
 async function sync() {
-  if(!personal || syncing || !navigator.onLine || !config.sync)return;
+  if(!personal || !navigator.onLine || !config.sync)return;
+  if(syncing){syncRequested=true;return;}
   const state=personal;syncing=true;
   try {
     const result=await syncVault(state);
-    if(personal===state){events=await readEvents(state);backupStatus=result;render();}
+    const updated=await readEvents(state);
+    if(personal===state){events=updated;backupStatus=result;render();}
   } catch {if(personal===state){backupStatus='Saved here · backup pending';render();}}
-  finally {syncing=false;}
+  finally {syncing=false;if(syncRequested){syncRequested=false;void sync();}}
 }
 async function commit(event) {
   const state=personal;
@@ -200,7 +202,8 @@ async function commit(event) {
   if(event.kind==='edit' && getRow(event.target)?.version!==event.data.parent) throw Error('This shift changed. Reopen it before applying a correction.');
   if(state) {
     await saveEvent(state,event);
-    events=await readEvents(state);backupStatus=t('savedHere');
+    const updated=await readEvents(state);if(personal!==state)return;
+    events=updated;backupStatus=t('savedHere');
   } else {
     sample=[...sample,event];events=sample;
     try{sessionStorage.setItem('sv-example-events',JSON.stringify(sample));}catch{}

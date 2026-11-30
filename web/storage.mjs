@@ -168,6 +168,6 @@ export async function syncVault(state) {
       for (const e of page.events) events.put({...e,vault:state.vault,key:state.vault + '/' + e.id,pending:false});
       tx.objectStore('settings').put(meta, key);
     });
-    if (!page.more && pending.length < 40) return 'Backed up';
+    if (!page.more && !(await envelopes(state)).some(e=>e.pending)) return 'Backed up';
   }
 }

@@ -11,7 +11,8 @@ root = Path(__file__).resolve().parents[1]
 url = sys.argv[1] if len(sys.argv)>1 else "http://localhost:3000"
 health = json.load(urlopen(url+"/api/health", timeout=10))
 assert "te" in health["regionalSpeech"] and health["teluguVoice"], health
-for kind, expected in [("work", {"hours":8,"wage":700,"received":400}),("payment",{"amount":200})]:
+for kind, expected in [("work", {"employer":"రవి","hours":8,"wage":700,"received":400}),
+                       ("payment",{"employer":"రవి","amount":200})]:
     audio = (root / "web" / "assets" / ("te-"+kind+".wav")).read_bytes()
     req = Request(url+"/api/transcribe?language=te", data=audio, headers={"Content-Type":"audio/wav"})
     note = json.load(urlopen(req,timeout=100))["text"]

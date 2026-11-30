@@ -1,0 +1,44 @@
+name: Record Telugu walkthrough
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  walkthrough:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install recorder and Indian script fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra
+          python -m pip install --disable-pip-version-check playwright==1.65.2
+          python -m playwright install --with-deps chromium
+      - name: Start the app with its Telugu speech pack
+        run: docker compose up --build --wait --wait-timeout 240
+      - name: Capture Telugu work, payment, balance and selected report
+        env:
+          SHRAMVAANI_CAPTURE_DIR: ${{ runner.temp }}/shramvaani-capture
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python tools/capture-demo/capture_demo.py http://127.0.0.1:3000/ --film
+      - name: Save browser footage, observed audio, edit timing and CSV
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regional-walkthrough-capture
+          retention-days: 2
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/shramvaani-capture/recorded/*.webm
+            ${{ runner.temp }}/shramvaani-capture/*.wav
+            ${{ runner.temp }}/shramvaani-capture/*.json
+            ${{ runner.temp }}/shramvaani-capture/*.csv
+            ${{ runner.temp }}/shramvaani-capture/regional-failure.png
+      - name: Stop the disposable app
+        if: always()
+        run: docker compose down -v

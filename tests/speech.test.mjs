@@ -22,6 +22,16 @@ test('the Ramesh example and its later payment produce two distinct drafts', () 
   assert.equal(later.fields.employer, 'Ramesh');
 });
 
+test('a Telugu locative joined to a name still links work, later payments, and balance queries', () => {
+  const shift = note('నేను ఈరోజు రవిదగ్గర ఎనిమిది గంటలు పనిచేశాను కూలీ ఏడు వందల రూపాయలు నాలుగు వందల రూపాయలు అందాయి', 'te');
+  const pay = note('రవి నాకు మరో రెండు వందల రూపాయలు ఇచ్చారు', 'te');
+  assert.equal(shift.fields.employer, 'రవి');
+  assert.equal(pay.fields.employer, shift.fields.employer);
+  assert.equal(note('రవిదగ్గర నాకు ఎంత బాకీ ఉంది?', 'te').fields.employer, shift.fields.employer);
+  assert.equal(note('సురేష్‌ దగ్గర పని చేశాను'.replace('\u200c', ''), 'te').fields.employer, 'సురేష్');
+  assert.equal(note('అనితగారివద్ద పని చేశాను', 'te').fields.employer, 'అనిత');
+});
+
 const languageExamples = [
   ['en', 'Ramesh', "Today I worked eight hours at Ramesh's site. My wage was seven hundred rupees and I received four hundred."],
   ['te', 'రమేష్', 'ఈరోజు రమేష్ దగ్గర ఎనిమిది గంటలు పని చేశాను. కూలీ ఏడు వందలు. నాలుగు వందలు ఇచ్చారు.'],
@@ -104,6 +114,7 @@ test('clear corrections revise the requested value, while unrelated yes-prefixed
     assert.notEqual(note(text).command, 'yes');
   }
   assert.equal(note('Cancel.').command, 'cancel');
+  assert.equal(note('అవును, నమోదు చేయి.').command, 'save');
 });
 
 test('queries retain employer and period, including previously unseen employer names', () => {

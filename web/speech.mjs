@@ -16,6 +16,9 @@ function normalText(input) {
     .replace(/[’‘]/gu, "'")
     .replace(/\u2212/gu, '-')
     .replace(/\u00a0/gu, ' ')
+    // Telugu ASR often writes locatives together with the employer name.
+    // Separate the case marker before using that name to reconcile payments.
+    .replace(/([\u0c00-\u0c7f]+?)(?:గారి)?(దగ్గర|దెగ్గర|వద్ద|కోసం)(?![\p{L}\p{M}])/gu, '$1 $2')
     .replace(/(?<![\d,])\d{1,3}(?:(?:,\d{2})*,\d{3}|(?:,\d{3})+)(?!\d|,\d)/gu, (n) => n.replaceAll(',', ''))
     .trim();
 }
@@ -266,7 +269,7 @@ function readDates(text, now) {
   return { withoutDates: text, fields, invalid };
 }
 
-const workWords = 'worked|working|shift|record work|log work|did work|pani|chesanu|chesa|kaam|velai|kelasa|పని|చేశాను|చేసాను|काम|पाली|வேலை|பணி|ஷிப்ட்|ಕೆಲಸ|ಪಾಳಿ';
+const workWords = 'worked|working|shift|record work|log work|did work|pani|chesanu|chesa|kaam|velai|kelasa|పని|చేశాను|చేసాను|పనిచేశాను|పనిచేసాను|काम|पाली|வேலை|பணி|ஷிப்ட்|ಕೆಲಸ|ಪಾಳಿ';
 const wageWords = 'wages?|salary|daily rate|day rate|earned|earnings|agreed(?: pay)?|promised|coolie|kooli|kuli|mazdoori|majduri|sambalam|vetana|కూలీ|కూలి|వేతనం|జీతం|మజూరీ|मज़दूरी|मजदूरी|दिहाड़ी|मजूरी|मजदुरी|वेतन|தினக்கூலி|கூலி|சம்பளம்|ಕೂಲಿ|ಸಂಬಳ|ವೇತನ';
 const paymentWords = 'received|got|paid|gave|given|payment received|collected|icharu|iccharu|ichchaaru|ichcharu|ichaaru|vachindi|andindi|mila|mile|mili|diya|diye|kidaithathu|kuduthanga|kottaru|sikkitu|ఇచ్చారు|ఇచ్చాడు|ఇచ్చింది|వచ్చాయి|అందింది|అందాయి|అందుకున్నాను|मिले|मिला|मिली|दिए|दिये|दिया|मिल गए|भुगतान किया|கிடைத்தது|பெற்றேன்|பெற்றது|கொடுத்தார்|கிடைச்சது|கொடுத்தார்கள்|ಸಿಕ್ಕಿತು|ಸಿಕ್ಕಿದೆ|ಸಿಕ್ಕಿದ್ದು|ಸಿಕ್ಕವು|ಕೊಟ್ಟರು|ಕೊಟ್ಟಿದ್ದಾರೆ|ಪಡೆದೆ';
 const owingWords = 'balance|pending|outstanding|unpaid|owe|owed|owes|due|yet to pay|still to pay|baaki|baki|bakaya|ravali|బాకీ|బాకి|బకాయి|రావాలి|बाकी|बकाया|देना है|நிலுவை|பாக்கி|மீதி|ಬಾಕಿ|ಬರಬೇಕಿದೆ';
@@ -353,7 +356,7 @@ const stopName = new Set(('i we my me the a an at in for on from by with as and 
 const entirelyGeneric = new Set(['contractor', 'my contractor', 'client', 'boss', 'owner', 'employer', 'someone', 'them', 'him', 'her', 'you', 'what', 'still', 'yet', 'should', 'balance', 'report', 'records', 'history', 'payment', 'किसने', 'ठेकेदार', 'मालिक', 'యజమాని', 'కాంట్రాక్టర్', 'முதலாளி', 'ಮಾಲೀಕ']);
 
 function cleanName(candidate, side) {
-  const tokens = candidate.trim().replace(/'s$/iu, '').split(/\s+/u);
+  const tokens = candidate.trim().replace(/\s+(?:గారి|గారు|जी|ಅವರ|ಅವರು)$/u, '').replace(/'s$/iu, '').split(/\s+/u);
   const selected = [];
   for (const token of side === 'before' ? tokens.slice().reverse() : tokens) {
     if (stopName.has(token.toLowerCase())) break;
@@ -432,7 +435,7 @@ function readNames(text) {
 
 const commands = {
   yes: 'yes|yes please|yes that is correct|confirm|confirmed|okay|ok|sure|avunu|sare|haan|han|sari|aam|howdu|అవును|సరే|हाँ|हां|ठीक है|ஆமாம்|ஆம்|சரி|ಹೌದು|ಸರಿ',
-  save: 'save|save it|save this|save this record|yes save(?: (?:it|this))?|save cheyi|sev cheyyi|సేవ్|సేవ్ చేయి|భద్రపరచు|सेव|सेव करो|सहेजें|சேமி|சேமிக்கவும்|உறுதி செய்|ಉಳಿಸಿ|ಉಳಿಸು',
+  save: 'save|save it|save this|save this record|yes save(?: (?:it|this))?|save cheyi|sev cheyyi|సేవ్|(?:అవును )?(?:సేవ్|నమోదు) (?:చేయి|చెయ్యి|చేయండి)|భద్రపరచు|सेव|सेव करो|सहेजें|हाँ (?:सहेजें|दर्ज करो)|சேமி|சேமிக்கவும்|உறுதி செய்|ಉಳಿಸಿ|ಉಳಿಸು',
   no: 'no|nope|no thanks|not yet|ledu|kaadu|nahi|illa|ಇಲ್ಲ|లేదు|కాదు|नहीं|नही|இல்லை',
   cancel: 'cancel|cancel it|discard|stop|start over|vaddu|raddu|రద్దు|వద్దు|रद्द|रद्द करो|रहने दो|வேண்டாம்|ரத்து|ரத்து செய்|ರದ್ದು|ಬೇಡ',
   repeat: 'repeat|repeat that|say that again|say it again|read it back|malli cheppu|మళ్ళీ చెప్పు|మళ్లీ చెప్పు|दोहराओ|फिर से कहो|மீண்டும் சொல்லு|திரும்ப சொல்லு|ಮತ್ತೆ ಹೇಳಿ|ಮತ್ತೆ ಹೇಳು',

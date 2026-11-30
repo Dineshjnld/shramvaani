@@ -1,0 +1,183 @@
+[
+  {
+    "key": "regional-intro",
+    "speech": "A worker opens Shram Vaani in Telugu to record a day's pay. Here is a prerecorded Telugu work note.",
+    "captions": [
+      "A worker opens ShramVaani in Telugu to record a day’s pay.",
+      "Here is a prerecorded Telugu work note."
+    ],
+    "seconds": 9.272
+  },
+  {
+    "key": "regional-review",
+    "speech": "The worker checks the amounts and confirms the shift. Three hundred rupees are still due.",
+    "captions": [
+      "The worker checks the amounts and confirms the shift.",
+      "₹300 is still due."
+    ],
+    "seconds": 8.026
+  },
+  {
+    "key": "regional-payment",
+    "speech": "Later, Ravi pays part of that balance. The worker records the payment against the same shift.",
+    "captions": [
+      "Later, Ravi pays part of that balance.",
+      "The worker records the payment against the same shift."
+    ],
+    "seconds": 8.955
+  },
+  {
+    "key": "regional-question",
+    "speech": "Now the worker can ask how much is left.",
+    "captions": [
+      "Now the worker can ask how much is left."
+    ],
+    "seconds": 4.275
+  },
+  {
+    "key": "regional-typed-query",
+    "speech": "For the balance, I'll enter a Telugu question about Ravi. The notebook reads its answer aloud.",
+    "captions": [
+      "For the balance, I’ll enter a Telugu question about Ravi.",
+      "The notebook reads its answer aloud."
+    ],
+    "seconds": 9.127
+  },
+  {
+    "key": "regional-total",
+    "speech": "Of the seven hundred rupees earned, six hundred have been received. One hundred rupees is still due.",
+    "captions": [
+      "Of the ₹700 earned, ₹600 have been received.",
+      "₹100 is still due."
+    ],
+    "seconds": 9.167
+  },
+  {
+    "key": "regional-tour",
+    "speech": "Here is the same work history in Hindi, Tamil, and Kannada. The worker can choose the language they read most easily.",
+    "captions": [
+      "Here is the same work history in Hindi, Tamil, and Kannada.",
+      "The worker can choose the language they read most easily."
+    ],
+    "seconds": 10.99
+  },
+  {
+    "key": "regional-voices",
+    "speech": "A worker can also ask a balance question in Hindi, Tamil, or Kannada. These are prerecorded examples in each language.",
+    "captions": [
+      "A worker can also ask a balance question in Hindi, Tamil, or Kannada.",
+      "These are prerecorded examples in each language."
+    ],
+    "seconds": 11.599
+  },
+  {
+    "key": "regional-report",
+    "speech": "The worker selects Ravi's shift and downloads the report. It shows the four hundred rupees received on shift, the two hundred paid later, and the hundred still due.",
+    "captions": [
+      "The worker selects Ravi’s shift and downloads the report.",
+      "It shows the ₹400 received on shift, the ₹200 paid later, and the ₹100 still due."
+    ],
+    "seconds": 14.259
+  },
+  {
+    "key": "rg-work-audio",
+    "speech": null,
+    "captions": [
+      "“Today I worked eight hours for Ravi. My wage was ₹700 and I received ₹400.”"
+    ]
+  },
+  {
+    "key": "rg-work-read",
+    "speech": null,
+    "captions": [
+      "“You worked eight hours for Ravi.",
+      "Your wage including any overtime is ₹700. You received ₹400. ₹300 is still due.",
+      "Shall I save this shift?”"
+    ]
+  },
+  {
+    "key": "rg-shift-saved",
+    "speech": null,
+    "captions": [
+      "“I’ve saved it in your ledger.”"
+    ]
+  },
+  {
+    "key": "rg-paid-audio",
+    "speech": null,
+    "captions": [
+      "“Ravi gave me another ₹200.”"
+    ]
+  },
+  {
+    "key": "rg-paid-read",
+    "speech": null,
+    "captions": [
+      "“Ravi paid you ₹200. ₹100 will still be due for this shift.",
+      "Shall I record the payment?”"
+    ]
+  },
+  {
+    "key": "rg-paid-saved",
+    "speech": null,
+    "captions": [
+      "“I’ve saved it in your ledger.”"
+    ]
+  },
+  {
+    "key": "rg-query-audio",
+    "speech": null,
+    "captions": [
+      "“How much is still due from Ravi?”"
+    ]
+  },
+  {
+    "key": "rg-query-read",
+    "speech": null,
+    "captions": [
+      "“You are still owed ₹100 from Ravi.”"
+    ]
+  },
+  {
+    "key": "rg-hi-audio",
+    "speech": null,
+    "captions": [
+      "Hindi • “How much is still due?”"
+    ]
+  },
+  {
+    "key": "rg-hi-read",
+    "speech": null,
+    "captions": [
+      "Hindi • The ledger reads out the balance."
+    ]
+  },
+  {
+    "key": "rg-ta-audio",
+    "speech": null,
+    "captions": [
+      "Tamil • “How much is still due?”"
+    ]
+  },
+  {
+    "key": "rg-ta-read",
+    "speech": null,
+    "captions": [
+      "Tamil • The ledger reads out the balance."
+    ]
+  },
+  {
+    "key": "rg-kn-audio",
+    "speech": null,
+    "captions": [
+      "Kannada • “How much is still due?”"
+    ]
+  },
+  {
+    "key": "rg-kn-read",
+    "speech": null,
+    "captions": [
+      "Kannada • The ledger reads out the balance."
+    ]
+  }
+]
