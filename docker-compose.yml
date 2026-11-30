@@ -1,6 +1,9 @@
 services:
   shramvaani:
-    build: .
+    build:
+      context: .
+      args:
+        REGIONAL_LANGUAGES: ${REGIONAL_LANGUAGES:-te}
     ports:
       - "3000:3000"
     volumes:

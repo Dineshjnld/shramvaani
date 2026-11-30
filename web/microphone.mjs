@@ -1,5 +1,5 @@
-export async function transcribeWav(wav) {
-  const res=await fetch('api/transcribe',{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav,
+export async function transcribeWav(wav,language='en') {
+  const res=await fetch('api/transcribe?language='+encodeURIComponent(language),{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav,
     signal:AbortSignal.timeout(20000)});
   const payload=await res.json();
   if (!res.ok) throw Error(payload.detail || 'Speech was unclear. Try again.');
@@ -24,7 +24,7 @@ function encodePCM(chunks, rate) {
   return buffer;
 }
 
-export async function captureNote({onText,onError}) {
+export async function captureNote({onText,onError,language='en'}) {
   if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone access needs localhost or HTTPS.');
   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
   let context, source, processor, silence, finished=false, timer, heard=false, quiet=0;
@@ -37,7 +37,7 @@ export async function captureNote({onText,onError}) {
   async function finish(){
     if(finished)return;finished=true;
     const rate=context.sampleRate;clean();
-    try{onText(await transcribeWav(encodePCM(chunks,rate)));}
+    try{onText(await transcribeWav(encodePCM(chunks,rate),language));}
     catch(e){onError(e.message);}
   }
   try {

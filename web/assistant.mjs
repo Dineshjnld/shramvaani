@@ -17,19 +17,28 @@ export function createAssistant(ctx) {
   const dlg = $('#voice-dialog'), note = $('#note'), listenButton = $('#listen');
   let convo = {}, prepared = null, busy = false, recognition = null, spoken = null, micRun = 0, inputJob = 0;
   let handsFree = false, activeVoice = false, localRecording = null, playback = null, prior = '', choices = [];
+  let replyAudio = null, replyURL = null, replyJob = 0, lastPrefs = '';
   const lang = () => ctx.lang();
   const t = key => words(lang(), key);
   const sayKey = (key, vars) => phrase(lang(),key,vars);
   const format = value => money(value,lang());
   const sayDate = value => shortDate(value,lang(),true);
   const fresh = () => ({kind:null,fields:{},stage:'start',target:null,editId:null});
-  const nameKey = value => String(value || '').trim().toLocaleLowerCase().replace(/['’]s$/,'').replace(/\s+/g,' ');
+  const aliases=[['ravi','రవి','रवि','ரவி','ರವಿ'],['ramesh','రమేష్','रमेश','ரமேஷ்','ರಮೇಶ್'],
+    ['suresh','సురేష్','सुरेश','சுரேஷ்','ಸುರೇಶ್'],['lakshmi','లక్ష్మి','लक्ष्मी','லட்சுமி','ಲಕ್ಷ್ಮಿ']];
+  const nameKey = value => {
+    const name=String(value||'').trim().normalize('NFC').toLocaleLowerCase().replace(/['’]s$/,'').replace(/\s+/g,' ');
+    return aliases.find(group=>group.includes(name))?.[0] ?? name;
+  };
   const rows = () => ctx.rows();
   const status = message => {$('#voice-status').textContent = message;};
   const button = (action,label,primary=false,extra='') => '<button type="button" class="button ' +
     (primary?'primary':'secondary') + '" data-v="'+action+'" '+extra+'>'+html(label)+'</button>';
 
   function stopSpeech() {
+    replyJob++;
+    if(replyAudio){replyAudio.onended=null;replyAudio.pause();replyAudio=null;}
+    if(replyURL){URL.revokeObjectURL(replyURL);replyURL=null;}
     if (spoken) spoken.onend = null;
     spoken = null;
     window.speechSynthesis?.cancel();
@@ -45,9 +54,28 @@ export function createAssistant(ctx) {
     if (localRecording) {localRecording.cancel(); localRecording = null;}
     micUI(false);
   }
-  function read(message) {
+  function resumeListening() {
+    const token=replyJob;
+    if(handsFree && dlg.open && ['slot','choose','confirm','correct'].includes(convo.stage))
+      setTimeout(()=>{if(token===replyJob && handsFree && dlg.open && !activeVoice)startMic();},220);
+  }
+  async function read(message) {
     stopSpeech();
-    if (!dlg.open || !$('#read-aloud').checked || !window.speechSynthesis) return;
+    if (!dlg.open || !$('#read-aloud').checked) return;
+    const token=replyJob;
+    if(lang()!=='en' && $('#host-voice').checked && (ctx.config().hostVoice || (lang()==='te' && ctx.config().teluguVoice))) {
+      try {
+        const res=await fetch('api/speak',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({text:message,language:lang()}),signal:AbortSignal.timeout(40000)});
+        if(!res.ok)throw Error();
+        const blob=await res.blob();
+        if(token!==replyJob || !dlg.open)return;
+        replyURL=URL.createObjectURL(blob);replyAudio=new Audio(replyURL);
+        replyAudio.onended=resumeListening;
+        await replyAudio.play();return;
+      }catch{if(token!==replyJob || !dlg.open)return;}
+    }
+    if (!window.speechSynthesis)return;
     const u = new SpeechSynthesisUtterance(message);
     u.lang = localeOf(lang());
     const voices = speechSynthesis.getVoices();
@@ -58,10 +86,7 @@ export function createAssistant(ctx) {
       return;
     }
     spoken = u;
-    u.onend = () => {
-      if (spoken === u && handsFree && dlg.open && ['slot','choose','confirm','correct'].includes(convo.stage))
-        setTimeout(() => {if (dlg.open && handsFree && !activeVoice && spoken === u) startMic();}, 220);
-    };
+    u.onend = () => {if(spoken===u)resumeListening();};
     speechSynthesis.speak(u);
   }
   function answer(message, {speak=true,actions='',review=''}={}) {
@@ -176,7 +201,10 @@ export function createAssistant(ctx) {
     if (!text || busy || !dlg.open) return;
     stopMic();stopSpeech();if (!fromMic) handsFree=false;
     const job=++inputJob;
-    note.value=''; status('“'+text+'”');
+    note.value=''; status('');$('#heard').hidden=false;$('#heard-text').textContent=text;
+    if(/\b(?:download|export|share)\b.*\b(?:report|records|summary)\b|నివేదిక|रिपोर्ट|அறிக்கை|ವರದಿ/iu.test(text)) {
+      dlg.close();ctx.report();return;
+    }
     const switches={english:'en',telugu:'te','తెలుగు':'te',hindi:'hi','हिन्दी':'hi','हिंदी':'hi',tamil:'ta','தமிழ்':'ta',kannada:'kn','ಕನ್ನಡ':'kn'};
     if (switches[text.toLowerCase()]) {ctx.setLang(switches[text.toLowerCase()]);refresh();answer(sayKey('welcome'));return;}
     let p=interpret(text,lang());
@@ -232,13 +260,13 @@ export function createAssistant(ctx) {
     if (activeVoice) {if(localRecording) {await localRecording.finish();return;} recognition?.stop();return;}
     stopSpeech();const serial=++micRun;
     const Native=window.SpeechRecognition || window.webkitSpeechRecognition;
-    const localSelected=$('#local-mic')?.checked && lang()==='en' && ctx.config().localSpeech;
-    if (localSelected || (!Native && lang()==='en' && ctx.config().localSpeech)) {
+    const supported=lang()==='en'?ctx.config().localSpeech:ctx.config().regionalSpeech?.includes(lang());
+    if (supported && ($('#local-mic')?.checked || !Native)) {
       try {
         const {captureNote}=await import('./microphone.mjs');
         if (!dlg.open || serial!==micRun) return;
-        micUI(true);status('Listening on the local speech engine. Tap stop when finished.');handsFree=false;
-        localRecording=await captureNote({onText:text=>{if(serial!==micRun || !dlg.open) return;localRecording=null;micUI(false);handle(text,true);},
+        micUI(true);status(sayKey('listen'));handsFree=false;
+        localRecording=await captureNote({language:lang(),onText:text=>{if(serial!==micRun || !dlg.open) return;localRecording=null;micUI(false);handle(text,true);},
           onError:msg=>{if(serial!==micRun)return;localRecording=null;micUI(false);status(msg);}});
         if(serial!==micRun || !dlg.open) {localRecording?.cancel();localRecording=null;}
       } catch(e) {micUI(false);status(e.message);}
@@ -266,21 +294,31 @@ export function createAssistant(ctx) {
       '<button type="button" class="chip" data-v="form">'+html(t('form'))+'</button>';
     $('#ai-setting').hidden=!conf.interpretation;
     $('#provider-info').textContent=conf.interpretation?'Online AI is optional. Only the note you submit is sent.':'Built-in phrase recognition is available without an AI key.';
-    const local=$('#local-option'); if(local) local.hidden=!(conf.localSpeech && lang()==='en');
-    const demo=$('#recorded-example'); if(demo) demo.hidden=!(conf.localSpeech && lang()==='en');
+    const localOK=lang()==='en'?conf.localSpeech:conf.regionalSpeech?.includes(lang());
+    $('#local-option').hidden=!localOK;
+    const clips=lang()==='en'&&localOK?['work','payment','query']:(conf.regionalClips?.[lang()]||[]);
+    $('#recorded-example').hidden=!clips.length;
+    $('#recorded-example').querySelectorAll('[data-audio]').forEach(b=>{
+      b.hidden=!clips.includes(b.dataset.audio);b.textContent=t('clip_'+b.dataset.audio);
+    });
+    const hostOK=conf.hostVoice || (lang()==='te' && conf.teluguVoice);
+    $('#host-voice-option').hidden=lang()==='en'||!hostOK;
+    const prefs=[lang(),ctx.personal(),!!localOK,!!hostOK].join('-');
+    if(lastPrefs!==prefs){$('#local-mic').checked=!!localOK && lang()!=='en';$('#host-voice').checked=!!hostOK && !ctx.personal();lastPrefs=prefs;}
     micUI(activeVoice);
   }
-  async function open({listen=false,kind=null,target=null,text=null,fields=null,editId=null,parent=null}={}) {
+  async function open({listen=false,kind=null,target=null,text=null,fields=null,editId=null,parent=null,clip=null}={}) {
     inputJob++;prepared=null;handsFree=false;stopMic();stopSpeech();convo={...fresh(),kind,target,editId,parent,fields:{...(fields||{})}};
-    if(!dlg.open) dlg.showModal();refresh();status('');note.value='';
-    if (!kind && !text && !fields) {
+    if(!dlg.open) dlg.showModal();refresh();status('');note.value='';$('#heard').hidden=true;
+    if (!clip && !kind && !text && !fields) {
       const draft=await ctx.draft();
       if (!dlg.open) return;
       if (draft?.kind) {convo=draft;advance();return;}
     }
     if (fields && (kind==='work' || target)) {advance();return;}
     answer(sayKey('help'),{speak:false});
-    if(text) await handle(text);
+    if(clip){$('#recorded-example').open=true;await replay(clip);}
+    else if(text) await handle(text);
     else if(listen) await startMic();
     else note.focus();
   }
@@ -312,15 +350,16 @@ export function createAssistant(ctx) {
     const job=++inputJob;
     stopMic();stopSpeech();handsFree=false;
     if(playback)playback.pause();
-    const path='assets/'+name+'-example.wav';
+    const code=lang();
+    const path=code==='en'?'assets/'+name+'-example.wav':'assets/'+code+'-'+name+'.wav';
     const audio=new Audio(path);playback=audio;
-    status('Playing the recorded English example…');
+    status(t('sampleAudio')+'…');
     try {
       const end=new Promise(resolve=>{audio.onended=resolve;audio.onpause=resolve;audio.onerror=resolve;});
       await audio.play();
       const {transcribeWav}=await import('./microphone.mjs');
       const res=await fetch(path);if(!res.ok)throw Error('Sample audio unavailable.');
-      const [text]=await Promise.all([transcribeWav(await res.blob()),end]);
+      const [text]=await Promise.all([transcribeWav(await res.blob(),code),end]);
       if(job!==inputJob || !dlg.open)return;
       convo=fresh();prepared=null;await handle(text);
     }catch(e){if(job===inputJob)status(e.message);}

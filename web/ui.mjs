@@ -29,6 +29,30 @@ const packs = {
   ta: {overview:'கூலி விவரம்',records:'வேலைப் பதிவுகள்',reminders:'பணம் நினைவூட்டல்',reports:'அறிக்கைகள்',language:'மொழி',ledger:'வேலை மற்றும் கூலி கணக்கு',sample:'மாதிரி கணக்கு',personal:'என் கணக்கு',all:'எல்லா நாட்களும்',month:'இந்த மாதம்',week:'இந்த வாரம்',lastWeek:'கடந்த வாரம்',today:'இன்று',earned:'மொத்த வருமானம்',paid:'பெற்ற பணம்',balance:'நிலுவைக் கூலி',days:'வேலை நாட்கள்',voiceNotebook:'குரல் குறிப்பேடு',speak:'இப்போது பேசுங்கள்',voiceHeadline:'உங்கள் வேலையைப் பதிவு செய்யுங்கள்.',voiceIntro:'வேலை, பணம் அல்லது நிலுவை பற்றி பேசுங்கள்.',useText:'குறிப்பு எழுதுங்கள்',recent:'சமீபத்திய வேலை',viewAll:'அனைத்தும்',employer:'முதலாளி',date:'வேலை தேதி',hours:'மணி',earnedShort:'வருமானம்',paidShort:'பெற்றது',balanceShort:'நிலுவை',confirm:'உறுதிப்படுத்திச் சேமி',cancel:'ரத்துசெய்',edit:'திருத்து',hear:'மீண்டும் கேள்',work:'வேலை பதிவு',payment:'பணம் பதிவு',ask:'நிலுவை கேள்',download:'CSV பதிவிறக்கம்',share:'தேர்வைப் பகிர்',useNote:'குறிப்பை அனுப்பு',form:'விவரங்களை உள்ளிடு',progress:'பணம் பெற்ற நிலை',ofEarned:'வருமானம் பெறப்பட்டது',note:'வேலை உதாரணம்',paymentNote:'பணம் உதாரணம்',question:'நிலுவை கேள்'},
   kn: {overview:'ಕೂಲಿ ವಿವರ',records:'ಕೆಲಸದ ದಾಖಲೆಗಳು',reminders:'ಪಾವತಿ ನೆನಪು',reports:'ವರದಿಗಳು',language:'ಭಾಷೆ',ledger:'ಕೆಲಸ ಮತ್ತು ಕೂಲಿ ಖಾತೆ',sample:'ಮಾದರಿ ಖಾತೆ',personal:'ನನ್ನ ಖಾತೆ',all:'ಎಲ್ಲಾ ದಿನಗಳು',month:'ಈ ತಿಂಗಳು',week:'ಈ ವಾರ',lastWeek:'ಕಳೆದ ವಾರ',today:'ಇಂದು',earned:'ಒಟ್ಟು ಗಳಿಕೆ',paid:'ಪಡೆದ ಹಣ',balance:'ಬಾಕಿ ಕೂಲಿ',days:'ಕೆಲಸದ ದಿನಗಳು',voiceNotebook:'ಧ್ವನಿ ಟಿಪ್ಪಣಿ',speak:'ಈಗ ಮಾತನಾಡಿ',voiceHeadline:'ನಿಮ್ಮ ಕೆಲಸ ದಾಖಲಿಸಿ.',voiceIntro:'ಕೆಲಸ, ಪಾವತಿ ತಿಳಿಸಿ ಅಥವಾ ಬಾಕಿ ಎಷ್ಟೆಂದು ಕೇಳಿ.',useText:'ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ',recent:'ಇತ್ತೀಚಿನ ಕೆಲಸ',viewAll:'ಎಲ್ಲವನ್ನೂ ನೋಡಿ',employer:'ಮಾಲೀಕ',date:'ಕೆಲಸದ ದಿನ',hours:'ಗಂಟೆಗಳು',earnedShort:'ಗಳಿಕೆ',paidShort:'ಪಡೆದದ್ದು',balanceShort:'ಬಾಕಿ',confirm:'ದೃಢೀಕರಿಸಿ ಉಳಿಸಿ',cancel:'ರದ್ದು',edit:'ತಿದ್ದುಪಡಿ',hear:'ಮತ್ತೆ ಕೇಳಿ',work:'ಕೆಲಸ ದಾಖಲಿಸಿ',payment:'ಪಾವತಿ ದಾಖಲಿಸಿ',ask:'ಬಾಕಿ ಕೇಳಿ',download:'CSV ಡೌನ್ಲೋಡ್',share:'ಆಯ್ಕೆ ಹಂಚಿಕೊಳ್ಳಿ',useNote:'ಟಿಪ್ಪಣಿ ಕಳುಹಿಸಿ',form:'ವಿವರ ನೀಡಿ',progress:'ಪಾವತಿ ಸ್ಥಿತಿ',ofEarned:'ಗಳಿಕೆ ಪಡೆಯಲಾಗಿದೆ',note:'ಕೆಲಸದ ಉದಾಹರಣೆ',paymentNote:'ಪಾವತಿ ಉದಾಹರಣೆ',question:'ಬಾಕಿ ಕೇಳಿ'}
 };
+Object.assign(en,{transcript:'Your words',sampleAudio:'Try recorded speech',sampleInfo:'Play a sample. The app transcribes the recording on its host.',
+  localMic:'Use the speech model on this app’s host',hostRead:'Read with the app host’s voice. The host processes the reply in memory.',
+  clip_work:'Work example',clip_payment:'Payment example',clip_query:'Balance example'});
+Object.assign(packs.te,{transcript:'మీ మాటలు',sampleAudio:'మాటల నమూనా వినండి',sampleInfo:'నమూనా వినండి. ఈ యాప్ ఆ మాటలను గుర్తిస్తుంది.',
+  clip_work:'పని మాటలు వినండి',clip_payment:'చెల్లింపు మాటలు వినండి',clip_query:'బాకీ ప్రశ్న వినండి',
+  localMic:'ఈ యాప్‌లోని మాటల గుర్తింపు వాడండి',hostRead:'యాప్ ద్వారా జవాబును చదివి వినిపించండి. జవాబు సర్వర్ మెమరీలో ప్రాసెస్ అవుతుంది.',
+  status:'స్థితి',full:'పూర్తిగా వచ్చింది',partial:'కొంత వచ్చింది',overdue:'గడువు దాటింది',unpaid:'రాలేదు',review:'తనిఖీ చేయండి',
+  voiceSettings:'మాటలు, గోప్యత',readAloud:'జవాబులు చదివి వినిపించండి',notePlaceholder:'పని, చెల్లింపు గురించి చెప్పండి లేదా ప్రశ్న అడగండి',
+  micPrivacy:'బ్రౌజర్ సేవ లేదా ఈ యాప్ మాటలను గుర్తిస్తుంది. ఆడియో నిల్వ చేయబడదు.',selfReported:'కార్మికులు నమోదు చేసిన వివరాలు',receipt:'చెల్లింపు',
+  due:'చెల్లింపు గడువు',site:'పని ప్రదేశం',wage:'ఒప్పుకున్న కూలి',initial:'ఆ రోజు వచ్చింది',otHours:'అదనపు గంటలు',otPay:'అదనపు కూలి',
+  reportTitle:'పని చరిత్ర నివేదిక',reportIntro:'నివేదికలో కావాల్సిన పని రోజులు ఎంచుకోండి.',allStatus:'అన్ని స్థితులు',search:'యజమాని లేదా పని ప్రదేశం వెతకండి',
+  pause:'ఆపండి',select:'రికార్డులు ఎంచుకోండి',reviewEntry:'వివరాలు చూడండి',savedHere:'ఈ పరికరంలో',offline:'ఆఫ్‌లైన్'});
+Object.assign(packs.hi,{transcript:'आपके शब्द',sampleAudio:'रिकॉर्ड की गई आवाज़ सुनें',clip_work:'काम का नमूना',clip_payment:'भुगतान का नमूना',clip_query:'बकाया पूछें',
+  sampleInfo:'एक नमूना चलाएँ। ऐप आवाज़ को पहचानता है।',localMic:'इस ऐप का वाणी पहचान मॉडल इस्तेमाल करें',hostRead:'ऐप की आवाज़ में जवाब सुनें',
+  status:'स्थिति',full:'पूरा मिला',partial:'कुछ मिला',overdue:'समय बीता',unpaid:'नहीं मिला',review:'जाँचें',voiceSettings:'आवाज़ और गोपनीयता',readAloud:'जवाब सुनें',
+  selfReported:'कामगार द्वारा दर्ज',site:'काम की जगह',wage:'तय मज़दूरी',initial:'उस दिन मिले',otHours:'अतिरिक्त घंटे',otPay:'अतिरिक्त मज़दूरी',pause:'रोकें'});
+Object.assign(packs.ta,{transcript:'உங்கள் சொற்கள்',sampleAudio:'குரல் மாதிரி',clip_work:'வேலை மாதிரி',clip_payment:'பணம் மாதிரி',clip_query:'பாக்கி கேள்வி',
+  sampleInfo:'மாதிரிக் குரலைக் கேளுங்கள். செயலி பேச்சை எழுத்தாக்கும்.',localMic:'செயலியின் பேச்சு மாதிரியைப் பயன்படுத்தவும்',hostRead:'செயலியின் குரலில் பதிலைக் கேளுங்கள்',
+  status:'நிலை',full:'முழுதும் பெற்றது',partial:'பகுதி பெற்றது',overdue:'தாமதம்',unpaid:'பெறவில்லை',review:'சரிபார்',voiceSettings:'குரல் மற்றும் தனியுரிமை',readAloud:'பதில்களை வாசி',
+  selfReported:'தொழிலாளர் பதிவு',dictate:'Wispr Flow மூலம் பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள்',pause:'நிறுத்து'});
+Object.assign(packs.kn,{transcript:'ನಿಮ್ಮ ಮಾತುಗಳು',sampleAudio:'ಧ್ವನಿ ಮಾದರಿ ಕೇಳಿ',clip_work:'ಕೆಲಸದ ಮಾದರಿ',clip_payment:'ಪಾವತಿ ಮಾದರಿ',clip_query:'ಬಾಕಿ ಪ್ರಶ್ನೆ',
+  sampleInfo:'ಮಾದರಿಯನ್ನು ಆಲಿಸಿ. ಆ್ಯಪ್ ಧ್ವನಿಯನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸುತ್ತದೆ.',localMic:'ಈ ಆ್ಯಪ್‌ನ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಬಳಸಿ',hostRead:'ಆ್ಯಪ್‌ನ ಧ್ವನಿಯಲ್ಲಿ ಉತ್ತರ ಕೇಳಿ',
+  status:'ಸ್ಥಿತಿ',full:'ಪೂರ್ತಿ ಸಿಕ್ಕಿದೆ',partial:'ಸ್ವಲ್ಪ ಸಿಕ್ಕಿದೆ',overdue:'ಗಡುವು ಮೀರಿದೆ',unpaid:'ಸಿಕ್ಕಿಲ್ಲ',review:'ಪರಿಶೀಲಿಸಿ',voiceSettings:'ಧ್ವನಿ ಮತ್ತು ಗೌಪ್ಯತೆ',readAloud:'ಉತ್ತರಗಳನ್ನು ಓದಿ',
+  selfReported:'ಕಾರ್ಮಿಕರು ದಾಖಲಿಸಿದ ವಿವರಗಳು',dictate:'Wispr Flow ಮೂಲಕ ಹೇಳಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ',pause:'ನಿಲ್ಲಿಸಿ'});
 export const localeOf = code => ({en:'en-IN',te:'te-IN',hi:'hi-IN',ta:'ta-IN',kn:'kn-IN'}[code] || 'en-IN');
 export const words = (code, key) => packs[code]?.[key] ?? en[key] ?? key;
 export const html = x => String(x ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

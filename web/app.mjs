@@ -65,7 +65,8 @@ function overview() {
   const list=filtered(),s=stats(list),pct=s.earned?Math.min(100,Math.round(s.paid*100/s.earned)):0;
   return '<div class="overview-grid"><section class="voice-card"><img src="assets/worker.webp" width="720" height="720" alt=""/><div class="voice-copy">'+
     '<div class="kicker">'+icon('audio-lines')+esc(t('voiceNotebook'))+'</div><h2>'+esc(t('voiceHeadline'))+'</h2><p>'+esc(t('voiceIntro'))+'</p>'+
-    '<div class="action-row">'+btn('speak',t('speak'),'primary','mic')+'<button class="link-button" data-action="text">'+esc(t('useText'))+'</button></div></div></section>'+
+    '<div class="action-row">'+btn('speak',t('speak'),'primary','mic')+
+    (config.regionalClips?.te?.includes('work')?'<button class="link-button" data-action="telugu">'+icon('play')+' తెలుగు demo</button>':'<button class="link-button" data-action="text">'+esc(t('useText'))+'</button>')+'</div></div></section>'+
     '<section class="balance-card"><div class="balance-top"><span>'+esc(t('balance'))+'</span>'+icon('wallet')+'</div><strong class="balance-number">'+cash(s.balance)+'</strong>'+
     '<div><div class="progress-track" role="progressbar" aria-label="'+esc(t('progress'))+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div>'+
     '<div class="progress-caption"><strong>'+pct+'%</strong><span>'+esc(t('ofEarned'))+'</span></div></div></section></div>'+
@@ -206,7 +207,7 @@ async function commit(event) {
   }
   render();if(state)void sync();
 }
-const voice=createAssistant({lang:()=>lang,setLang,rows,commit,config:()=>config,openForm:workForm,
+const voice=createAssistant({lang:()=>lang,setLang,rows,commit,config:()=>config,personal:()=>!!personal,openForm:workForm,
   overview:()=>switchPage('overview'),draft:async()=>{await draftWrites;return personal?readDraft(personal):sampleDraft;},
   keepDraft:data=>{if(personal){const v=personal;draftWrites=draftWrites.then(()=>storeDraft(v,data)).catch(()=>{});}else sampleDraft=data;},
   report:()=>{switchPage('reports');}, reminders:()=>switchPage('reminders')});
@@ -217,6 +218,7 @@ async function perform(action,b) {
     case 'close': modal.close();break;
     case 'speak': await voice.open({listen:true});break;
     case 'text': await voice.open();break;
+    case 'telugu': setLang('te');await voice.open({clip:'work'});break;
     case 'new': await voice.open({kind:'work'});break;
     case 'records':switchPage('records');break;
     case 'detail':showDetail(r);break;
@@ -279,7 +281,7 @@ window.addEventListener('hashchange',()=>switchPage(location.hash.slice(1)));
 async function capabilities() {
   try {const res=await fetch('api/health',{cache:'no-store',signal:AbortSignal.timeout(3500)});
     const info=await res.json();if(info.app==='shramvaani')config=info;}catch{}
-  voice.refresh();
+  voice.refresh();render();
 }
 window.addEventListener('online',async()=>{await capabilities();render();sync();});
 window.addEventListener('offline',render);

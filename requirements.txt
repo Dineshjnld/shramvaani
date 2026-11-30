@@ -1,3 +1,5 @@
 fastapi==0.115.12
 uvicorn==0.34.2
 pocketsphinx==5.0.4
+sherpa-onnx==1.13.8
+piper-tts==1.8.0

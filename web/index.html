@@ -21,10 +21,6 @@
       </a>
       <nav id="navigation" aria-label="Main navigation"></nav>
       <div class="rail-bottom">
-        <label for="language" class="rail-label"><i class="icon-languages" aria-hidden="true"></i> <span data-t="language">Language</span></label>
-        <div class="select-wrap dark"><select id="language" aria-label="Language">
-          <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
-          <option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option></select></div>
         <div class="rail-foot"><span class="tiny-wave" aria-hidden="true">▥</span> Every worker. Every wage.<br>Every voice matters.</div>
       </div>
     </aside>
@@ -32,6 +28,9 @@
       <div class="utility">
         <div class="scope"><span class="scope-line"></span><span data-t="ledger">Work &amp; wage ledger</span></div>
         <div class="utility-right"><span id="sync-label" class="sync-label" role="status"></span>
+        <div class="select-wrap lang-picker"><i class="icon-languages" aria-hidden="true"></i><select id="language" aria-label="Language">
+          <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option></select></div>
         <button class="vault-switch" id="vault-switch"></button></div>
       </div>
       <header class="pagehead">
@@ -49,6 +48,7 @@
       <div class="dialog-head"><div class="dialog-icon"><i class="icon-audio-lines" aria-hidden="true"></i></div>
         <h2 id="voice-title" data-t="voiceNotebook">Voice notebook</h2>
         <button class="icon-btn close" id="voice-close" aria-label="Close voice notebook"><i class="icon-x" aria-hidden="true"></i></button></div>
+      <div class="heard" id="heard" hidden><span data-t="transcript">Your words</span><p id="heard-text"></p></div>
       <div class="bubble" role="status" aria-live="polite"><p id="speech-output"></p>
         <button id="speech-repeat" class="link-button"><i class="icon-volume-2" aria-hidden="true"></i> <span data-t="hear">Hear again</span></button></div>
       <div id="review"></div><div id="voice-actions" class="action-row"></div>
@@ -57,13 +57,14 @@
       <form id="note-form"><textarea id="note" rows="2" maxlength="1200" data-placeholder="notePlaceholder" placeholder="Describe a shift, a payment, or ask a question"></textarea>
         <div class="note-bar"><span id="voice-status" role="status"></span><button class="button secondary" type="submit" data-t="useNote">Use note</button></div></form>
       <div class="example-row" id="examples"></div>
-      <details id="recorded-example" class="voice-settings" hidden><summary>Try recorded speech</summary>
-        <p>Play a sample. The local English speech engine transcribes the audio.</p>
+      <details id="recorded-example" class="voice-settings" hidden><summary data-t="sampleAudio">Try recorded speech</summary>
+        <p data-t="sampleInfo">Play a sample. The app transcribes the recording on its host.</p>
         <div class="example-row"><button class="chip" type="button" data-audio="work">Work example</button><button class="chip" type="button" data-audio="payment">Payment example</button><button class="chip" type="button" data-audio="query">Balance example</button></div></details>
       <details class="voice-settings"><summary data-t="voiceSettings">Voice &amp; privacy</summary>
         <p data-t="micPrivacy">Your browser may use its speech service. ShramVaani does not keep audio.</p>
         <label><input id="read-aloud" type="checkbox" checked> <span data-t="readAloud">Read replies aloud</span></label>
-        <label id="local-option" hidden><input id="local-mic" type="checkbox"> Use local English recognition for short wage phrases (no cloud)</label>
+        <label id="local-option" hidden><input id="local-mic" type="checkbox"> <span data-t="localMic">Use the speech model on this app’s host</span></label>
+        <label id="host-voice-option" hidden><input id="host-voice" type="checkbox"> <span data-t="hostRead">Read replies with the app host’s voice. The host processes the reply in memory.</span></label>
         <label id="ai-setting" hidden><input id="allow-ai" type="checkbox"> <span data-t="aiConsent">Send unclear notes to the configured AI provider</span></label>
         <p id="provider-info"></p></details>
     </div>

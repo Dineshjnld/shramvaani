@@ -17,11 +17,13 @@ from urllib.request import Request as UrlRequest, urlopen
 from uuid import UUID
 
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from speech_local import MAX_WAV_BYTES, transcribe_wav
+import regional_asr
+from voice_output import basic_voice_available, has_neural_telugu, speech_wav
 
 app = FastAPI(title="ShramVaani AI", docs_url=None, redoc_url=None, openapi_url=None)
 BASE = Path(__file__).resolve().parent
@@ -74,13 +76,22 @@ async def headers(request: Request, call_next):
 
 @app.get("/api/health")
 def health():
+    regional = regional_asr.available_languages()
+    clips = {lang: [kind for kind in ["work", "payment", "query"]
+                    if (BASE / "web" / "assets" / f"{lang}-{kind}.wav").exists()] for lang in regional}
     return {"status": "ok", "app": "shramvaani", "sync": True, "localSpeech": find_spec("pocketsphinx") is not None,
+            "regionalSpeech": regional, "regionalClips": clips, "hostVoice": basic_voice_available(),
+            "teluguVoice": has_neural_telugu(),
             "interpretation": bool(os.getenv("OPENAI_API_KEY"))}
 
 
 @app.post("/api/transcribe")
-async def transcribe(request: Request):
-    if not find_spec("pocketsphinx"):
+async def transcribe(request: Request, language: str = "en"):
+    if language not in {"en", *regional_asr.MODELS}:
+        raise HTTPException(400, "Unsupported language")
+    if language != "en" and language not in regional_asr.available_languages():
+        raise HTTPException(503, "This local language pack is not installed. Use browser or device dictation.")
+    if language == "en" and not find_spec("pocketsphinx"):
         raise HTTPException(503, "Local English speech engine unavailable")
     if request.headers.get("content-type", "").split(";")[0] not in {"audio/wav", "audio/wave", "audio/x-wav"}:
         raise HTTPException(415, "Send a PCM WAV file")
@@ -92,14 +103,35 @@ async def transcribe(request: Request):
     if not speech_slots.acquire(blocking=False):
         raise HTTPException(429, "Speech engine busy. Try again shortly.")
     try:
-        note = await run_in_threadpool(transcribe_wav, bytes(audio))
+        if language == "en":
+            note = await run_in_threadpool(transcribe_wav, bytes(audio))
+        else:
+            note = await run_in_threadpool(regional_asr.transcribe_wav, bytes(audio), language)
     except ValueError as error:
         raise HTTPException(422, str(error))
     finally:
         speech_slots.release()
     if not note:
         raise HTTPException(422, "Speech was unclear. Repeat the work phrase or use dictation.")
-    return {"text": note, "engine": "PocketSphinx", "language": "en"}
+    return {"text": note, "engine": "PocketSphinx" if language == "en" else "IndicConformer", "language": language}
+
+
+class Reply(BaseModel):
+    text: str = Field(min_length=1, max_length=650)
+    language: str = Field(pattern="^(en|te|hi|ta|kn)$")
+
+
+@app.post("/api/speak")
+def speak(reply: Reply):
+    if not speech_slots.acquire(blocking=False):
+        raise HTTPException(429, "The local speech engine is busy")
+    try:
+        wav = speech_wav(reply.text, reply.language)
+        return Response(wav, media_type="audio/wav")
+    except (ValueError, RuntimeError, OSError):
+        raise HTTPException(503, "Readback is unavailable. The reviewed values are displayed.")
+    finally:
+        speech_slots.release()
 
 
 class Envelope(BaseModel):
