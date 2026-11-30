@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183e33">
+  <meta name="description" content="A voice-first work and wage ledger for India's informal workers.">
+  <link rel="icon" href="assets/app-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/lucide.css">
+  <link rel="stylesheet" href="style.css">
+  <title>ShramVaani AI · Work &amp; wage ledger</title>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to ledger</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#overview" aria-label="ShramVaani AI home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>ShramVaani <b>AI</b></span>
+      </a>
+      <nav id="navigation" aria-label="Main navigation"></nav>
+      <div class="rail-bottom">
+        <label for="language" class="rail-label"><i class="icon-languages" aria-hidden="true"></i> <span data-t="language">Language</span></label>
+        <div class="select-wrap dark"><select id="language" aria-label="Language">
+          <option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option></select></div>
+        <div class="rail-foot"><span class="tiny-wave" aria-hidden="true">▥</span> Every worker. Every wage.<br>Every voice matters.</div>
+      </div>
+    </aside>
+    <main id="content" tabindex="-1">
+      <div class="utility">
+        <div class="scope"><span class="scope-line"></span><span data-t="ledger">Work &amp; wage ledger</span></div>
+        <div class="utility-right"><span id="sync-label" class="sync-label" role="status"></span>
+        <button class="vault-switch" id="vault-switch"></button></div>
+      </div>
+      <header class="pagehead">
+        <div><p class="dateline" id="today"></p><h1 id="page-title">Wage overview</h1></div>
+        <div class="select-wrap period"><i class="icon-calendar-days" aria-hidden="true"></i>
+          <select id="period" aria-label="Filter by work date"></select></div>
+      </header>
+      <div id="view" aria-live="off"></div>
+      <footer><span>ShramVaani AI</span><span data-t="selfReported">Worker-reported records</span></footer>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-inner"></div></dialog>
+  <dialog id="voice-dialog" aria-labelledby="voice-title">
+    <div class="dialog-body">
+      <div class="dialog-head"><div class="dialog-icon"><i class="icon-audio-lines" aria-hidden="true"></i></div>
+        <h2 id="voice-title" data-t="voiceNotebook">Voice notebook</h2>
+        <button class="icon-btn close" id="voice-close" aria-label="Close voice notebook"><i class="icon-x" aria-hidden="true"></i></button></div>
+      <div class="bubble" role="status" aria-live="polite"><p id="speech-output"></p>
+        <button id="speech-repeat" class="link-button"><i class="icon-volume-2" aria-hidden="true"></i> <span data-t="hear">Hear again</span></button></div>
+      <div id="review"></div><div id="voice-actions" class="action-row"></div>
+      <div class="voice-entry"><button id="listen" class="button primary"><i class="icon-mic" aria-hidden="true"></i><span data-t="speak">Speak now</span></button>
+        <label for="note" data-t="dictate">Or dictate with Wispr Flow / type</label></div>
+      <form id="note-form"><textarea id="note" rows="2" maxlength="1200" data-placeholder="notePlaceholder" placeholder="Describe a shift, a payment, or ask a question"></textarea>
+        <div class="note-bar"><span id="voice-status" role="status"></span><button class="button secondary" type="submit" data-t="useNote">Use note</button></div></form>
+      <div class="example-row" id="examples"></div>
+      <details id="recorded-example" class="voice-settings" hidden><summary>Try recorded speech</summary>
+        <p>Play a sample. The local English speech engine transcribes the audio.</p>
+        <div class="example-row"><button class="chip" type="button" data-audio="work">Work example</button><button class="chip" type="button" data-audio="payment">Payment example</button><button class="chip" type="button" data-audio="query">Balance example</button></div></details>
+      <details class="voice-settings"><summary data-t="voiceSettings">Voice &amp; privacy</summary>
+        <p data-t="micPrivacy">Your browser may use its speech service. ShramVaani does not keep audio.</p>
+        <label><input id="read-aloud" type="checkbox" checked> <span data-t="readAloud">Read replies aloud</span></label>
+        <label id="local-option" hidden><input id="local-mic" type="checkbox"> Use local English recognition for short wage phrases (no cloud)</label>
+        <label id="ai-setting" hidden><input id="allow-ai" type="checkbox"> <span data-t="aiConsent">Send unclear notes to the configured AI provider</span></label>
+        <p id="provider-info"></p></details>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.mjs"></script>
+</body></html>

@@ -1,0 +1,22 @@
+name: Judge startup
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  cold-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test ledger and language rules
+        run: node --test tests/*.test.mjs
+      - name: Start from a clean checkout without secrets
+        run: docker compose up --build --wait --wait-timeout 180
+      - name: Test the web port, audio recognition and encrypted relay
+        run: python3 tests/smoke.py http://127.0.0.1:3000
+      - name: Show container status
+        if: always()
+        run: docker compose ps --all
+      - name: Stop the disposable instance
+        if: always()
+        run: docker compose down -v

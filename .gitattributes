@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.yml text eol=lf
+*.pdf binary
+*.wav binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.ttf binary
+*.mp4 binary
+web/assets/*-license.txt -text -whitespace

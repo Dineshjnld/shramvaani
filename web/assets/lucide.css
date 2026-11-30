@@ -1,0 +1,76 @@
+@font-face {font-family:lucide;src:url('lucide.woff2') format('woff2');font-display:block}
+
+[class^="icon-"], [class*=" icon-"] {
+  font-family: 'lucide' !important;font-size: inherit;
+  font-style:normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+.icon-activity:before{content:"\e038"}
+.icon-arrow-up-right:before{content:"\e051"}
+.icon-audio-lines:before{content:"\e55e"}
+.icon-badge-indian-rupee:before{content:"\e515"}
+.icon-banknote:before{content:"\e056"}
+.icon-bell-ring:before{content:"\e223"}
+.icon-book-open:before{content:"\e063"}
+.icon-building-2:before{content:"\e28f"}
+.icon-calendar-check:before{content:"\e2b6"}
+.icon-calendar-days:before{content:"\e2b8"}
+.icon-check:before{content:"\e070"}
+.icon-check-check:before{content:"\e391"}
+.icon-chevron-down:before{content:"\e071"}
+.icon-chevron-right:before{content:"\e073"}
+.icon-circle-help:before{content:"\e082"}
+.icon-circle-stop:before{content:"\e087"}
+.icon-clipboard-list:before{content:"\e08a"}
+.icon-clock:before{content:"\e08b"}
+.icon-clock-3:before{content:"\e24f"}
+.icon-cloud-upload:before{content:"\e095"}
+.icon-coins:before{content:"\e09b"}
+.icon-copy:before{content:"\e0a2"}
+.icon-download:before{content:"\e0b6"}
+.icon-eye:before{content:"\e0be"}
+.icon-file-down:before{content:"\e31a"}
+.icon-file-spreadsheet:before{content:"\e326"}
+.icon-file-text:before{content:"\e0d0"}
+.icon-files:before{content:"\e0d3"}
+.icon-hand-coins:before{content:"\e5bc"}
+.icon-hard-hat:before{content:"\e0f1"}
+.icon-headphones:before{content:"\e0f4"}
+.icon-indian-rupee:before{content:"\e0fd"}
+.icon-info:before{content:"\e0fe"}
+.icon-key-round:before{content:"\e4a7"}
+.icon-languages:before{content:"\e103"}
+.icon-layers:before{content:"\e52d"}
+.icon-layout-dashboard:before{content:"\e1c0"}
+.icon-list-checks:before{content:"\e1cf"}
+.icon-list-filter:before{content:"\e464"}
+.icon-lock:before{content:"\e10e"}
+.icon-lock-keyhole:before{content:"\e535"}
+.icon-log-out:before{content:"\e111"}
+.icon-map-pin:before{content:"\e114"}
+.icon-menu:before{content:"\e118"}
+.icon-message-circle:before{content:"\e119"}
+.icon-messages-square:before{content:"\e411"}
+.icon-mic:before{content:"\e11b"}
+.icon-mic-off:before{content:"\e11c"}
+.icon-notebook-pen:before{content:"\e59a"}
+.icon-notebook-text:before{content:"\e59c"}
+.icon-pencil:before{content:"\e1f8"}
+.icon-play:before{content:"\e13f"}
+.icon-plus:before{content:"\e140"}
+.icon-radio:before{content:"\e145"}
+.icon-save:before{content:"\e150"}
+.icon-search:before{content:"\e154"}
+.icon-send:before{content:"\e155"}
+.icon-settings-2:before{content:"\e244"}
+.icon-share-2:before{content:"\e159"}
+.icon-shield-check:before{content:"\e1fe"}
+.icon-triangle-alert:before{content:"\e192"}
+.icon-user-round:before{content:"\e46c"}
+.icon-volume-2:before{content:"\e1aa"}
+.icon-wallet:before{content:"\e203"}
+.icon-wifi-off:before{content:"\e1ae"}
+.icon-x:before{content:"\e1b1"}
