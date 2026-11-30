@@ -73,6 +73,7 @@ Run the smoke check on a disposable instance. It creates a synthetic encrypted-e
 
 ## Submission
 
+- [Download the product walkthrough (MP4, under three minutes)](submission/shramvaani-demo.mp4)
 - [Pitch deck (text PDF)](submission/ShramVaani-Idea-Deck.pdf)
 - The proposed Andhra Pradesh and Telangana pilot and accuracy targets are plans for evaluation. They are not field results.
 
